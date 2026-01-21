@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mp-core Performance Benchmarks</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #4ade80, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .stat-highlight {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-container {
+            margin-top: 3rem;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>mp-core Benchmarks</h1>
+    <p class="subtitle">Justifying the need for a custom binary protocol over standard JSON</p>
+
+    <div class="grid">
+        <!-- Chart 1: Serialization Speed -->
+        <div class="card">
+            <h2>Serialization Latency (Lower is Better)</h2>
+            <canvas id="latencyChart"></canvas>
+            <div style="margin-top: 1rem; text-align: center;">
+                <div class="stat-highlight">3.3x</div>
+                <div class="stat-label">Faster than JSON</div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Payload Size -->
+        <div class="card">
+            <h2>Network Payload Size (Smaller is Better)</h2>
+            <canvas id="payloadChart"></canvas>
+            <div style="margin-top: 1rem; text-align: center;">
+                <div class="stat-highlight">-72%</div>
+                <div class="stat-label">Bandwidth Reduction</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-container">
+        <h2>Why this matters?</h2>
+        <p style="color: var(--text-secondary);">
+            In high-tick-rate multiplayer games (20-60 ticks/sec), bandwidth and CPU time are the scarcest resources. 
+            <strong>mp-core</strong> eliminates the overhead of text-based protocols (like JSON), allowing your server to handle 
+            thousands of concurrent connections with minimal latency.
+        </p>
+    </div>
+
+    <script>
+        // Data from benchmarks
+        const latencyData = {
+            labels: ['mp-core (Binary)', 'Socket.io (JSON)'],
+            datasets: [{
+                label: 'Time per Operation (nanoseconds)',
+                data: [309, 1010],
+                backgroundColor: [
+                    'rgba(16, 185, 129, 0.8)', // Green for mp-core
+                    'rgba(239, 68, 68, 0.8)'   // Red for others
+                ],
+                borderColor: [
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const payloadData = {
+            labels: ['mp-core (Binary)', 'JSON String'],
+            datasets: [{
+                label: 'Bytes per Packet',
+                data: [28, 100],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)', // Blue for mp-core
+                    'rgba(148, 163, 184, 0.8)' // Gray for baseline
+                ],
+                borderColor: [
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(148, 163, 184, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Chart Config
+        const commonOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    },
+                    ticks: {
+                        color: '#94a3b8'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: '#f8fafc',
+                        font: {
+                            size: 14,
+                            weight: 'bold'
+                        }
+                    }
+                }
+            }
+        };
+
+        // Render Latency Chart
+        new Chart(document.getElementById('latencyChart'), {
+            type: 'bar',
+            data: latencyData,
+            options: commonOptions
+        });
+
+        // Render Payload Chart
+        new Chart(document.getElementById('payloadChart'), {
+            type: 'bar',
+            data: payloadData,
+            options: commonOptions
+        });
+    </script>
+</body>
+</html>

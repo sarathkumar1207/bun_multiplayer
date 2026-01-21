@@ -1,0 +1,30 @@
+{
+    "name": "mp-core",
+    "version": "0.1.0",
+    "description": "High-performance, low-latency multiplayer framework for Bun",
+    "module": "index.ts",
+    "type": "module",
+    "main": "index.ts",
+    "types": "index.ts",
+    "scripts": {
+        "test": "bun test",
+        "bench": "bun benchmarks/serialization.bench.ts && bun benchmarks/framework.bench.ts"
+    },
+    "keywords": [
+        "bun",
+        "multiplayer",
+        "game-server",
+        "websocket",
+        "low-latency",
+        "typescript"
+    ],
+    "author": "Sarathkumar",
+    "license": "MIT",
+    "devDependencies": {
+        "bun-types": "latest",
+        "mitata": "^1.0.34"
+    },
+    "peerDependencies": {
+        "typescript": "^5.0.0"
+    }
+}
