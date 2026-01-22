@@ -1,0 +1,31 @@
+{
+    "name": "@sarathkumarm1207/aeon-mp-server",
+    "version": "1.0.1",
+    "description": "High-performance authoritative server for Aeon Multiplayer",
+    "main": "index.ts",
+    "module": "index.ts",
+    "types": "index.ts",
+    "type": "module",
+    "keywords": [
+        "multiplayer",
+        "authoritative-server",
+        "bun",
+        "game-engine",
+        "spatial-hashing",
+        "aoi",
+        "realtime"
+    ],
+    "author": "Sarathkumar",
+    "license": "MIT",
+    "homepage": "https://github.com/sarathkumarm1207/aeon-multiplayer#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sarathkumarm1207/aeon-multiplayer.git"
+    },
+    "dependencies": {
+        "@sarathkumarm1207/aeon-mp-common": "workspace:*"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

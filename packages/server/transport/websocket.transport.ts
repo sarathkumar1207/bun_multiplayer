@@ -36,7 +36,7 @@ export class WebSocketTransport implements IServerTransport {
                 })) {
                     return;
                 }
-                return new Response("Bun Multiplayer Server");
+                return new Response("Aeon Multiplayer Server");
             },
             websocket: {
                 open(ws) {

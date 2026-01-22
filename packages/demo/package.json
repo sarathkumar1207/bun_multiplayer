@@ -1,0 +1,10 @@
+{
+    "name": "@sarathkumarm1207/aeon-mp-demo",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@sarathkumarm1207/aeon-mp-server": "workspace:*",
+        "@sarathkumarm1207/aeon-mp-client": "workspace:*",
+        "@sarathkumarm1207/aeon-mp-common": "workspace:*"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "name": "@sarathkumarm1207/aeon-mp-client",
+    "version": "1.0.1",
+    "description": "Lightweight client SDK for Aeon Multiplayer browser games",
+    "main": "index.ts",
+    "module": "index.ts",
+    "types": "index.ts",
+    "type": "module",
+    "keywords": [
+        "multiplayer",
+        "client-sdk",
+        "game-client",
+        "websocket-client",
+        "aeon",
+        "realtime"
+    ],
+    "author": "Sarathkumar",
+    "license": "MIT",
+    "homepage": "https://github.com/sarathkumarm1207/aeon-multiplayer#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sarathkumarm1207/aeon-multiplayer.git"
+    },
+    "dependencies": {
+        "@sarathkumarm1207/aeon-mp-common": "workspace:*"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

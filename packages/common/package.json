@@ -1,0 +1,28 @@
+{
+    "name": "@sarathkumarm1207/aeon-mp-common",
+    "version": "1.0.1",
+    "description": "Shared protocols and utilities for Aeon Multiplayer",
+    "main": "index.ts",
+    "module": "index.ts",
+    "types": "index.ts",
+    "type": "module",
+    "keywords": [
+        "multiplayer",
+        "game-engine",
+        "aeon",
+        "networking",
+        "binary-protocol",
+        "typescript",
+        "websocket"
+    ],
+    "author": "Sarathkumar",
+    "license": "MIT",
+    "homepage": "https://github.com/sarathkumarm1207/aeon-multiplayer#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sarathkumarm1207/aeon-multiplayer.git"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

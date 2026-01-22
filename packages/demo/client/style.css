@@ -1,0 +1,34 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  color: white;
+}
+
+#ui {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin: 0 0 5px 0;
+}
+
+#stats {
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+canvas {
+  display: block;
+}
