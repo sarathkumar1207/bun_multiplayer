@@ -83,9 +83,9 @@ async function start() {
 ---
 
 ## 📖 Documentation
-For the full technical deep-dive, visit our local documentation site:
-1. Open `docs/index.html` for the Landing Page.
-2. Open `docs/guide.html` for the Architectural Guide.
+For the full technical deep-dive, visit our documentation site:
+*   **Live Website**: [sarathkumar1207.github.io/aeon-multiplayer/](https://sarathkumar1207.github.io/aeon-multiplayer/docs/index.html)
+*   **Local Entry**: Open `docs/index.html` in your browser.
 
 ---
 

@@ -16,10 +16,10 @@
     ],
     "author": "Sarathkumar",
     "license": "MIT",
-    "homepage": "https://github.com/sarathkumarm1207/aeon-multiplayer#readme",
+    "homepage": "https://github.com/sarathkumar1207/aeon-multiplayer#readme",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/sarathkumarm1207/aeon-multiplayer.git"
+        "url": "git+https://github.com/sarathkumar1207/aeon-multiplayer.git"
     },
     "dependencies": {
         "@sarathkumarm1207/aeon-mp-common": "workspace:*"

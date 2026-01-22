@@ -241,9 +241,9 @@
     <header>
         <a href="index.html" class="logo">AEON MULTIPLAYER</a>
         <nav class="nav-links">
-            <a href="guide.html">Documentation</a>
-            <a href="guide.html#benchmarks">Benchmarks</a>
-            <a href="https://github.com/sarathkumarm1207/aeon-multiplayer" target="_blank">GitHub</a>
+            <a href="https://sarathkumar1207.github.io/aeon-multiplayer/docs/guide.html">Documentation</a>
+            <a href="https://sarathkumar1207.github.io/aeon-multiplayer/docs/guide.html#benchmarks">Benchmarks</a>
+            <a href="https://github.com/sarathkumar1207/aeon-multiplayer" target="_blank">GitHub</a>
         </nav>
     </header>
 
@@ -270,19 +270,41 @@
 
     <section class="features">
         <div class="feature-card">
-            <h3>⚡ Direct Binary I/O</h3>
-            <p>Bypasses heavy JSON stringification with zero-copy binary streams. Tailored for high-frequency .io style
-                survival games.</p>
+            <h3>⚡ Binary Protocol</h3>
+            <p>Bypasses JSON overhead with zero-copy binary streams. Essential for .io survival games and fast-paced
+                shooters.</p>
         </div>
         <div class="feature-card">
-            <h3>🌎 Spatial Interest</h3>
-            <p>Built-in 9-cell spatial awareness. Perfect for massive open-world RPGs where syncing 10,000 entities is
-                the requirement, not a dream.</p>
+            <h3>🌎 Spatial Grid</h3>
+            <p>Built-in 9-cell awareness radius. Stop broadcasting to the whole room; sync only what players can
+                actually see.</p>
         </div>
         <div class="feature-card">
             <h3>📦 Authoritative SDK</h3>
-            <p>A strictly authoritative engine. Protect your game integrity with server-side validation and
-                high-precision tick rates.</p>
+            <p>Strictly authoritative rooms with native Bun support. Protection against speed hacks and teleportation by
+                default.</p>
+        </div>
+    </section>
+
+    <section style="padding: 4rem 10%; text-align: center;">
+        <h2 style="font-size: 2.5rem; letter-spacing: -1px;">Why scale with Aeon?</h2>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-top: 3rem;">
+            <div>
+                <h4 style="color: var(--primary);">0.4ms Latency</h4>
+                <p style="color: var(--gray);">Direct C++ bindings for the fastest possible WebSocket handshakes in
+                    existence.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary);">10k+ Entities</h4>
+                <p style="color: var(--gray);">Our spatial hashing algorithm ensures that O(N²) scaling is a thing of
+                    the past.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--primary);">Plug-and-Play</h4>
+                <p style="color: var(--gray);">Register plugins, manage rooms, and handle matchmaking with a single,
+                    clean API.</p>
+            </div>
         </div>
     </section>
 
